@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <!-- PWA estilo Garagem Inteligente: splash NATIVA via manifest + icone (acende e some sozinha) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#faf6ef">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Estudo">
@@ -63,39 +63,30 @@ body{font-family:"Segoe UI",-apple-system,system-ui,sans-serif; font-size:8pt; c
     position: fixed; inset: 0; z-index: 9999;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
-    gap: 22px;
-    background: #F4EEE1;            /* mesmo creme do app, sem emenda */
+    gap: 14px;
+    background: #FAF6EF;
     opacity: 1;
     transition: opacity .55s ease;
   }
   #m2-splash.m2-hide { opacity: 0; pointer-events: none; }
   #m2-splash .m2-castor {
-    width: 150px; height: 150px;
-    /* sombra ampla e suave, tingida na madeira (padrao de acabamento) */
-    filter: drop-shadow(0 6px 18px rgba(154,102,56,0.18));
-    animation: m2pop .7s cubic-bezier(.2,.8,.25,1) both;
+    width: 108px; height: 108px; display: block;   /* sem sombra e sem escala: criavam aureola no selo */
   }
   #m2-splash .m2-word {
     font-family: "DM Sans", "Segoe UI", system-ui, sans-serif;
     font-weight: 700;
-    font-size: 46px; letter-spacing: -1px;
+    font-size: 36px; letter-spacing: -1px;
     color: #2D2A26;                /* carvao */
     animation: m2rise .7s ease .12s both;
   }
   #m2-splash .m2-word b { color: #A0673C; font-weight: 700; }  /* o "2" */
   #m2-splash .m2-sign {
     font-family: "Fraunces", Georgia, serif;
-    font-style: italic; font-size: 16px;
+    font-style: italic; font-size: 15px;
     color: #5F5140;                /* assinatura */
     animation: m2rise .7s ease .22s both;
   }
-  @keyframes m2pop { from { opacity:0; transform: scale(.82); } to { opacity:1; transform: scale(1); } }
   @keyframes m2rise { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
-  @media (min-width: 768px) {
-    #m2-splash .m2-castor { width: 168px; height: 168px; }
-    #m2-splash .m2-word { font-size: 54px; }
-    #m2-splash .m2-sign { font-size: 18px; }
-  }
 /* fim splash oficial */
 
 /* ===== HOME ===== */
@@ -165,7 +156,7 @@ body{font-family:"Segoe UI",-apple-system,system-ui,sans-serif; font-size:8pt; c
 .app-tag{font-family:"Fraunces",Georgia,serif; font-style:italic; font-size:8.5pt; color:var(--tinta-suave); text-align:center}
 .m2-sig{display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center}
 .m2-sig .m2-line{width:40px; height:1px; background:#dfe6f3; margin-bottom:2px}
-.m2-sig .m2-castor{width:34px; height:34px; border-radius:50%; filter:drop-shadow(0 4px 10px rgba(154,102,56,.16))}
+.m2-sig .m2-castor{width:34px; height:34px; border-radius:50%; display:block}
 .m2-sig .m2-word{font-family:"DM Sans","Segoe UI",sans-serif; font-weight:700; font-size:14.5px; letter-spacing:-.3px; color:#2D2A26}
 .m2-sig .m2-word b{color:#A0673C; font-weight:700}
 .m2-sig .m2-sign{font-family:"Fraunces",Georgia,serif; font-style:italic; font-size:10.5px; color:#5F5140}
@@ -366,6 +357,12 @@ body{font-family:"Segoe UI",-apple-system,system-ui,sans-serif; font-size:8pt; c
   .palavra .versiculo{font-size:14pt}
 }
 </style>
+<!-- Comportamento de app: sem zoom, sem puxar a tela, sem andar para o lado. Regra em _meta/instrucao_projetos.md. -->
+<style id="app-comportamento">
+  html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  @media (max-width: 767px) { html, body { overscroll-behavior: none; } }
+</style>
+<script>["gesturestart", "gesturechange"].forEach(function (t) { document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false }); });</script>
 </head>
 <body>
 <div class="phone">
