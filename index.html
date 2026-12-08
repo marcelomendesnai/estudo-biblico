@@ -373,9 +373,9 @@ body{font-family:"Segoe UI",-apple-system,system-ui,sans-serif; font-size:8pt; c
   #home .home-bar{margin-bottom:10px}
   #home .btn-mini{background:var(--k-marfim); color:var(--k-tinta); box-shadow:0 0 0 1px var(--k-borda)}
   #home .btn-mini svg{width:18px; height:18px; stroke-width:1.6}
-  .k-hero{position:relative; border-radius:24px; overflow:hidden; background:#EFE9DC url(img/capa-livro.jpg) 100% 0/auto 62% no-repeat; min-height:360px; display:flex; align-items:flex-end}
-  .k-hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(239,233,220,0) 40%,rgba(239,233,220,.95) 58%)}
-  .k-hero-txt{position:relative; z-index:1; padding:22px 20px 20px; width:100%}
+  .k-hero{position:relative; border-radius:24px; overflow:hidden; background:#EFE9DC url(img/capa-livro.jpg) 50% 0/100% auto no-repeat; display:block; flex:none}
+  .k-hero::after{content:""; position:absolute; left:0; right:0; top:0; height:calc((100vw - 32px) * .5625); max-height:100%; background:linear-gradient(180deg,rgba(239,233,220,0) 62%,#EFE9DC 100%); pointer-events:none}
+  .k-hero-txt{position:relative; z-index:1; padding:calc(48% + 8px) 20px 20px; width:100%}
   #home .home-trad{font-size:12px; font-weight:600; letter-spacing:.6px; text-transform:uppercase; color:var(--k-pedra); margin-bottom:8px}
   #home .home-h{font-family:var(--k-font); font-weight:700; font-size:30px; letter-spacing:-.6px; line-height:1.12; color:var(--k-texto)}
   #home .home-h .it{font-style:normal; color:var(--k-tinta)}
@@ -388,10 +388,10 @@ body{font-family:"Segoe UI",-apple-system,system-ui,sans-serif; font-size:8pt; c
   #home #prog-count{font-size:14px; font-weight:600; color:var(--k-texto2); white-space:nowrap}
   #home .grid{display:block; margin-top:26px}
   .k-grupo{margin-bottom:30px}
-  .k-capa{position:relative; border-radius:20px; overflow:hidden; aspect-ratio:16/7; background-size:cover; background-repeat:no-repeat; background-position:85% 50%; display:flex; flex-direction:column; justify-content:center; padding:0 20px; margin-bottom:12px}
+  .k-capa{position:relative; border-radius:20px; overflow:hidden; min-height:150px; aspect-ratio:16/8; background-size:cover; background-repeat:no-repeat; background-position:100% 50%; display:flex; flex-direction:column; justify-content:center; padding:0 20px; margin-bottom:12px}
   .k-capa-n{font-size:12px; font-weight:600; letter-spacing:.6px; text-transform:uppercase; color:var(--k-pedra)}
-  .k-capa-t{font-size:22px; font-weight:700; letter-spacing:-.3px; color:var(--k-texto); margin-top:2px; max-width:60%}
-  .k-capa-d{font-size:14px; color:var(--k-oliva); margin-top:4px; max-width:58%; line-height:1.35}
+  .k-capa-t{font-size:22px; font-weight:700; letter-spacing:-.3px; color:var(--k-texto); margin-top:2px; max-width:50%}
+  .k-capa-d{font-size:14px; color:var(--k-oliva); margin-top:4px; max-width:50%; line-height:1.35}
   .k-capa-c{font-size:12px; font-weight:600; color:var(--k-tinta); margin-top:8px}
   .k-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px}
   #home .tema-card{background:var(--k-marfim); border:none; box-shadow:0 0 0 1px var(--k-borda); border-radius:16px; padding:14px 14px 15px; min-height:44px}
@@ -411,22 +411,28 @@ body{font-family:"Segoe UI",-apple-system,system-ui,sans-serif; font-size:8pt; c
   @media (min-width:768px){
     .phone{max-width:min(1680px,96vw); box-shadow:none}
     #home{padding:28px 36px 40px}
-    .k-hero{min-height:360px; background-position:100% 50%; background-size:cover; align-items:center}
+    .k-hero{min-height:360px; background-position:100% 50%; background-size:cover; display:flex; align-items:center}
+    .k-hero::after{height:auto; bottom:0}
     .k-hero::after{background:linear-gradient(90deg,rgba(239,233,220,.96) 30%,rgba(239,233,220,0) 62%)}
-    .k-hero-txt{max-width:560px; padding:36px 40px}
+    .k-hero-txt{max-width:min(520px,55%); padding:36px 40px}
+    .k-hero{background-size:auto 100%}
     #home .home-h{font-size:42px}
     #home .home-sub{font-size:18px}
     #home .btn-sortear{max-width:320px}
     .k-cards{grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px}
-    .k-capa{aspect-ratio:auto; min-height:170px}
+    .k-capa{aspect-ratio:auto; min-height:170px; background-size:auto 100%; background-position:100% 50%}
+    .k-capa>*{position:relative; z-index:1}
+    .k-capa::before{content:""; position:absolute; left:0; top:0; bottom:0; right:calc(170px * 16 / 9 - 70px); background-color:inherit; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent)}
   }
   @media (min-width:1100px){
     #home{padding:32px 48px 48px}
     .k-hero{min-height:420px}
     #home .home-h{font-size:52px}
     .k-grupo{display:grid; grid-template-columns:340px 1fr; gap:20px; align-items:stretch; margin-bottom:28px}
-    .k-capa{margin-bottom:0; min-height:0; aspect-ratio:auto; min-height:250px; justify-content:flex-start; padding:26px 22px; background-position:100% 100%; background-size:auto 62%}
+    .k-capa{margin-bottom:0; min-height:0; aspect-ratio:auto; min-height:330px; justify-content:flex-start; padding:26px 22px 200px; background-position:50% 100%; background-size:100% auto}
     .k-capa-t,.k-capa-d{max-width:none}
+    .k-capa::before{content:""; position:absolute; left:0; right:0; top:0; bottom:150px; background-color:inherit; -webkit-mask-image:linear-gradient(#000 calc(100% - 50px),transparent); mask-image:linear-gradient(#000 calc(100% - 50px),transparent)}
+    .k-hero{background-size:cover}
     .k-cards{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
   }
 </style>
