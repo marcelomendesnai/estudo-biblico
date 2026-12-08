@@ -375,7 +375,8 @@ body{font-family:"Segoe UI",-apple-system,system-ui,sans-serif; font-size:8pt; c
   #home .btn-mini svg{width:18px; height:18px; stroke-width:1.6}
   .k-hero{position:relative; border-radius:24px; overflow:hidden; background:#EFE9DC url(img/capa-livro.jpg) 50% 0/100% auto no-repeat; display:block; flex:none}
   .k-hero::after{content:""; position:absolute; left:0; right:0; top:0; height:calc((100vw - 32px) * .5625); max-height:100%; background:linear-gradient(180deg,rgba(239,233,220,0) 62%,#EFE9DC 100%); pointer-events:none}
-  .k-hero-txt{position:relative; z-index:1; padding:calc(48% + 8px) 20px 20px; width:100%}
+  .k-hero-art{display:none}
+  .k-hero-txt{position:relative; z-index:1; padding:calc(50% + 16px) 20px 20px; width:100%}
   #home .home-trad{font-size:12px; font-weight:600; letter-spacing:.6px; text-transform:uppercase; color:var(--k-pedra); margin-bottom:8px}
   #home .home-h{font-family:var(--k-font); font-weight:700; font-size:30px; letter-spacing:-.6px; line-height:1.12; color:var(--k-texto)}
   #home .home-h .it{font-style:normal; color:var(--k-tinta)}
@@ -435,6 +436,17 @@ body{font-family:"Segoe UI",-apple-system,system-ui,sans-serif; font-size:8pt; c
     .k-hero{background-size:cover}
     .k-cards{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
   }
+  /* Topo em 2 colunas a partir do tablet: texto e livro nunca se tocam (a sobra vazia da imagem é o respiro). */
+  @media (min-width:768px){
+    #home .k-hero{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); align-items:center; background:#FBEFDF; min-height:340px}
+    #home .k-hero::after{display:none}
+    #home .k-hero-txt{max-width:none; padding:36px 0 36px 40px}
+    #home .k-hero-art{display:block; align-self:stretch; min-height:280px; background:url(img/capa-livro.jpg) 100% 50%/150% auto no-repeat;
+      -webkit-mask-image:radial-gradient(ellipse 54% 70% at 56% 50%, #000 78%, transparent 100%); mask-image:radial-gradient(ellipse 54% 70% at 56% 50%, #000 78%, transparent 100%)}
+  }
+  @media (min-width:768px) and (max-width:1099px){ #home .home-h{font-size:36px} }
+  @media (min-width:1100px){ #home .k-hero{min-height:420px} #home .k-hero-txt{padding-left:48px}
+    #home .k-hero-art{background-size:auto 100%; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%); mask-image:linear-gradient(90deg,transparent 0,#000 16%)} }
 </style>
 
 <!-- Repaginação Kami pastel (resto do app): mesmas classes, só cor, fonte e tamanho. -->
@@ -613,6 +625,7 @@ body{font-family:"Segoe UI",-apple-system,system-ui,sans-serif; font-size:8pt; c
         <button class="btn-sortear" onclick="sortear()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2"/><circle cx="15.5" cy="15.5" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg>Sortear um tema</button>
         <div class="k-prog"><div class="k-prog-bar"><span id="prog-bar"></span></div><span id="prog-count"></span></div>
       </div>
+      <div class="k-hero-art" aria-hidden="true"></div>
     </section>
     <div class="grid" id="grid"></div>
     <button class="btn-livre" onclick="temaLivre()">Tema livre <span class="breve-tag">Em breve</span><small>digite qualquer assunto (requer API própria)</small></button>
