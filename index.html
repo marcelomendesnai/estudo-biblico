@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <!-- PWA estilo Garagem Inteligente: splash NATIVA via manifest + icone (acende e some sozinha) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f5f4ed">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Estudo">
@@ -430,6 +430,124 @@ body{font-family:"Segoe UI",-apple-system,system-ui,sans-serif; font-size:8pt; c
     .k-cards{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
   }
 </style>
+
+<!-- Repaginação Kami pastel (resto do app): mesmas classes, só cor, fonte e tamanho. -->
+<style id="kami-app">
+  :root{--azul-inst:#1B365D; --tinta:#141413; --tinta-suave:#504e49; --nota:#6b6a64;
+    --palavra-bg:#EEF2F7; --palavra-borda:#1B365D; --reflexao-bg:#faf9f5; --reflexao-borda:#e8e6dc; --chip-bg:#E4ECF5;
+    --sombra:0 4px 24px rgba(0,0,0,.05); --creme:#f5f4ed; --madeira:#1B365D; --madeira-esc:#142a49; --carvao:#30302e; --m2:#1B365D}
+  body{font-family:var(--k-font); font-size:16px; color:var(--k-texto)}
+  button,input,textarea{font-family:var(--k-font)}
+  /* login */
+  #auth{background:var(--k-papel)}
+  .auth-card{background:var(--k-marfim); border:none; box-shadow:0 0 0 1px var(--k-borda); border-radius:22px; padding:28px 22px; max-width:400px}
+  .auth-h{font-family:var(--k-font); font-weight:700; font-size:24px; letter-spacing:-.3px}
+  .auth-sub{font-size:15px; margin:4px 0 18px}
+  .auth-tabs{background:var(--k-areia); border-radius:12px}
+  .auth-tab{font-family:var(--k-font); font-size:15px; min-height:44px}
+  .auth-tab.on{background:var(--k-marfim); color:var(--k-tinta); box-shadow:none}
+  .auth-in{font-size:16px; min-height:48px; border-radius:12px; background:#fff; border-color:var(--k-borda)}
+  .auth-label{font-size:14px; font-weight:600}
+  .trad-opt{font-family:var(--k-font); font-size:15px; min-height:44px; background:#fff; border-color:var(--k-borda); border-radius:12px}
+  .auth-hint{font-size:13px}
+  .auth-go{font-family:var(--k-font); font-size:16px; min-height:50px; border-radius:14px; box-shadow:none}
+  .auth-err{font-size:14px}
+  /* folhas (modo e visão) */
+  #modo,#trocavis{background:rgba(20,20,19,.42)}
+  .modo-sheet{background:var(--k-papel); border-radius:24px 24px 0 0; padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+  .modo-sheet h3{font-family:var(--k-font); font-weight:700; font-size:22px; letter-spacing:-.3px}
+  .modo-sheet .mt-sub{font-size:15px}
+  .modo-opt{background:var(--k-marfim); border:none; box-shadow:0 0 0 1px var(--k-borda); border-radius:16px; padding:16px}
+  .modo-opt .ic{width:40px; height:40px; border-radius:12px; background:var(--chip-bg); color:var(--k-tinta)}
+  .modo-opt .ic svg{width:20px; height:20px; stroke-width:1.6}
+  .modo-opt .ti{font-family:var(--k-font); font-size:16px}
+  .modo-opt .de{font-size:14px}
+  .modo-cancel{font-size:15px; min-height:44px}
+  /* estudo */
+  #sessao{background:var(--k-papel)}
+  .topo{background:linear-gradient(to bottom, rgba(245,244,237,.96) 60%, rgba(245,244,237,0)); padding:calc(env(safe-area-inset-top) + 8px) 12px 10px}
+  .topo .voltar{width:44px; height:44px; font-size:22px; color:var(--k-tinta)}
+  .tema-top{font-family:var(--k-font); font-weight:700; font-size:16px}
+  .modo-tag{font-size:12px; font-weight:600; background:var(--k-tinta); padding:4px 10px}
+  .trilha-ctrl{background:var(--k-marfim); box-shadow:0 0 0 1px var(--k-borda); min-height:36px; padding:6px 12px}
+  .trilha-ctrl .ico{color:var(--k-tinta)}
+  .trilha-ctrl small{font-size:12px; font-weight:600}
+  .tela{padding:72px 16px 128px; gap:14px}
+  .etapa-rotulo{font-size:12px; font-weight:600; letter-spacing:.8px; background:none; padding:0; border-radius:0; color:var(--k-tinta)}
+  .etapa-titulo{font-family:var(--k-font); font-weight:700; font-size:26px; letter-spacing:-.4px; line-height:1.18}
+  .intro{font-size:16px; line-height:1.55}
+  .palavra{background:transparent; border-top:2px solid var(--k-tinta)}
+  .palavra .selo,.reflexao .selo,.a-verso .selo,.ob-head .selo,.ob-body .esel,.refs-titulo,.chip-texto .exp .esel,.vref .selo,.comum .selo,.ap-orient .esel{font-size:12px; font-weight:600; letter-spacing:.8px}
+  .palavra .ref,.ob-head .ref,.chip-texto .ref{font-size:14px}
+  .palavra .versiculo,.ob-head .v{font-size:18px; line-height:1.6}
+  .reflexao{background:var(--k-marfim); border:none; box-shadow:0 0 0 1px var(--k-borda); border-radius:16px; padding:16px}
+  .reflexao p{font-size:16px; line-height:1.65}
+  .oracao p{font-size:19px; line-height:1.7}
+  .qa,.ob,.visao,.ap{background:var(--k-marfim); border:none; box-shadow:0 0 0 1px var(--k-borda); border-radius:16px}
+  .q{background:transparent; font-size:16px; min-height:48px}
+  .a-txt{font-size:15px}
+  .a-verso .ref,.vref .ref{font-size:13px}
+  .a-verso .v,.vref .v{font-size:16px}
+  .ob-head{border-left-color:var(--k-tinta)}
+  .ob-body{background:var(--k-marfim); border-top-color:var(--k-borda)}
+  .ob-body p{font-size:16px; line-height:1.65}
+  .ob-body .osec+.osec{border-top-color:var(--k-borda)}
+  .ob-body .osec.ctx .esel,.chip-texto .exp.ctxblock .esel{color:#2D5A8A}
+  .chip{font-size:14px; font-weight:600; min-height:40px; border-color:var(--k-borda)}
+  .chip.aberto{background:var(--k-tinta)}
+  .chip-texto{box-shadow:none}
+  .chip-texto .v{font-size:17px}
+  .chip-texto .exp .etxt{font-size:15px}
+  .visao{border-top:3px solid var(--k-tinta)}
+  .visao-h{font-family:var(--k-font); font-size:16px}
+  .visao-num{width:24px; height:24px; font-size:12px; background:var(--k-tinta)}
+  .visao-rs{font-size:15px}
+  .comum{background:#EDF3EA; border:none; box-shadow:0 0 0 1px #d3e2cf; border-radius:16px}
+  .comum p{font-size:15px}
+  .neutro{font-size:14px}
+  .ap-q{font-size:16px}
+  .ap-toggle{font-size:14px; font-weight:600; min-height:44px; border-radius:12px; border-color:var(--k-borda)}
+  .ap-orient{background:var(--chip-bg); border-radius:12px}
+  .ap-orient .otxt{font-size:15px}
+  .anota{font-size:16px; border-radius:12px; border-color:var(--k-borda)}
+  .fim .fim-capa{width:min(320px,80%); aspect-ratio:16/9; border-radius:20px; background-size:cover; background-position:80% 50%; font-size:0}
+  .fim h2{font-family:var(--k-font); font-weight:700; font-size:26px; letter-spacing:-.4px}
+  .fim p{font-size:16px; max-width:320px}
+  .btn-mark{font-family:var(--k-font); font-size:16px; min-height:48px; box-shadow:none; background:var(--k-tinta)}
+  .btn-mark.feito{background:var(--chip-bg); color:var(--k-tinta)}
+  .fim .btn-home{font-family:var(--k-font); font-size:16px; min-height:48px; background:transparent; color:var(--k-tinta); box-shadow:0 0 0 1px var(--k-borda)}
+  .rodape{background:linear-gradient(to top, var(--k-papel) 70%, rgba(245,244,237,0)); padding:22px 16px calc(12px + env(safe-area-inset-bottom))}
+  .barra{background:#e1ddd0}
+  .barra span,.dot.on{background:var(--k-tinta)}
+  .dot{background:#d3cfc2}
+  .passo-txt{font-size:12px; font-weight:600}
+  .btn{font-family:var(--k-font); font-size:15px; font-weight:600; min-height:44px; padding:10px 18px; border-radius:22px}
+  .btn-prim{background:var(--k-tinta)}
+  .btn-sec{color:var(--k-tinta)}
+  .toast{font-size:14px; background:var(--k-texto)}
+  @media (min-width:768px){
+    .tela{padding:80px 32px 130px}
+    .tela>*{max-width:720px}
+    .palavra .versiculo,.ob-head .v{font-size:20px}
+    .oracao p{font-size:21px}
+    .etapa-titulo{font-size:30px}
+    .tela.fim>button{width:auto; min-width:280px; padding-left:32px; padding-right:32px}
+  }
+  @media (min-width:1024px){
+    .sidenav{background:var(--k-tinta); padding:30px 24px}
+    .sidenav .sn-back{font-family:var(--k-font); font-size:14px; min-height:40px}
+    .sidenav .sn-tema{font-family:var(--k-font); font-weight:700; font-size:28px; letter-spacing:-.4px}
+    .sidenav .sn-modo{font-size:12px; font-weight:600; color:#c9d6e8}
+    .sidenav .sn-step{font-family:var(--k-font); font-size:15px; min-height:44px}
+    .sidenav .sn-step.on{background:var(--k-papel); color:var(--k-tinta)}
+    .sidenav .sn-step.on .sn-n{background:var(--k-tinta)}
+    .sidenav .sn-step .sn-n{font-size:12px; width:26px; height:26px}
+    .sidenav .sn-foot{font-family:var(--k-font); font-style:normal; font-size:13px; color:#c9d6e8}
+    .tela{padding:84px 56px 130px}
+    .tela>*{max-width:780px}
+    .rodape{background:linear-gradient(to top, var(--k-papel) 70%, rgba(245,244,237,0))}
+  }
+</style>
 <script>["gesturestart", "gesturechange"].forEach(function (t) { document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false }); });</script>
 </head>
 <body>
@@ -697,7 +815,7 @@ function telaObserva(e){
   const novo = e.observacao[0] && e.observacao[0].ensino;
   let corpo;
   if(novo){
-    corpo=e.observacao.map(o=>`<div class="ob"><button class="ob-head"><div class="selo">&#10022; Palavra · toque para abrir<span class="seta">&#9662;</span></div><div class="ref">${o.ref}</div><div class="v">${esc(o.text)}</div></button><div class="ob-body">`+(o.contexto?`<div class="osec ctx"><span class="esel">&#128220; Contexto — onde e a quem</span><p>${esc(o.contexto)}</p></div>`:``)+`<div class="osec"><span class="esel">&#9670; Ensino</span><p>${esc(o.ensino)}</p></div>`+(o.reflexao?`<div class="osec"><span class="esel">&#9670; Reflexão</span><p>${esc(o.reflexao)}</p></div>`:``)+`</div></div>`).join('');
+    corpo=e.observacao.map(o=>`<div class="ob"><button class="ob-head"><div class="selo">&#10022; Palavra · toque para abrir<span class="seta">&#9662;</span></div><div class="ref">${o.ref}</div><div class="v">${esc(o.text)}</div></button><div class="ob-body">`+(o.contexto?`<div class="osec ctx"><span class="esel">Contexto — onde e a quem</span><p>${esc(o.contexto)}</p></div>`:``)+`<div class="osec"><span class="esel">&#9670; Ensino</span><p>${esc(o.ensino)}</p></div>`+(o.reflexao?`<div class="osec"><span class="esel">&#9670; Reflexão</span><p>${esc(o.reflexao)}</p></div>`:``)+`</div></div>`).join('');
   } else {
     corpo=e.observacao.map(o=>`<div class="qa"><button class="q"><span>${esc(o.q)}</span><span class="seta">&#9662;</span></button><div class="a"><div class="a-txt">${esc(o.a)}</div><div class="a-verso"><div class="selo">&#10022; Palavra</div><div class="ref">${o.ref}</div><div class="v">${esc(o.ref_text)}</div></div></div></div>`).join('');
   }
@@ -720,7 +838,7 @@ function telaInterp(e){
     }
     const vis=it.visoes.map((v,k)=>`<div class="visao"><div class="visao-h"><span class="visao-num">${k+1}</span>${esc(v.nome)}</div>
       <div class="visao-rs">${esc(v.resumo)}</div>${vrefs(v.refs)}</div>`).join('');
-    const comum=`<div class="comum"><div class="selo">&#129309; Onde concordam</div><p>${esc(it.comum.resumo)}</p>${vrefs(it.comum.refs)}</div>`;
+    const comum=`<div class="comum"><div class="selo">Onde concordam</div><p>${esc(it.comum.resumo)}</p>${vrefs(it.comum.refs)}</div>`;
     return `<section class="tela"><div class="etapa-rotulo">Interpretação · visões comparadas</div>
       <div class="etapa-titulo">Como as tradições leem</div>
       <div class="reflexao"><div class="selo">&#9670; Reflexão</div><p>${esc(it.intro)}</p></div>
@@ -752,7 +870,7 @@ function telaFim(e){
   const btn=done
     ? `<button class="btn-mark feito" disabled>Concluído${done?` em ${fmtData(done)}`:''}</button>`
     : `<button class="btn-mark" onclick="marcarConcluido('${e.id}',this)">Marcar como concluído</button>`;
-  return `<section class="tela fim"><div class="em">${e.emoji}</div><h2>Estudo concluído</h2>
+  return `<section class="tela fim"><div class="em fim-capa" style="background-image:url(img/capa-${(GRUPOS.find(g=>g.ids.includes(e.id))||{img:'livro'}).img}.jpg)"></div><h2>Estudo concluído</h2>
     <p>Que a Palavra de hoje sobre ${e.tema.toLowerCase()} caminhe com você. Volte quando quiser.</p>
     ${btn}
     <button class="btn-home" onclick="voltarHome()">Voltar ao início</button></section>`;
@@ -829,7 +947,7 @@ function ligarInterativos(){
       if(ja){ct.classList.remove('aberto');kickScroll(c);return;}
       c.classList.add('aberto');
       ct.innerHTML=`<div class="ref">${c.dataset.ref}</div><div class="v">${c.dataset.v}</div>`+
-        `<div class="exp ctxblock"><span class="esel">&#128220; Contexto — onde e a quem</span><span class="etxt">${c.dataset.ctx}</span></div>`+
+        `<div class="exp ctxblock"><span class="esel">Contexto — onde e a quem</span><span class="etxt">${c.dataset.ctx}</span></div>`+
         `<div class="exp"><span class="esel">&#9670; Reflexão — por que entra aqui</span><span class="etxt">${c.dataset.exp}</span></div>`;
       ct.classList.add('aberto');
       kickScroll(c);
