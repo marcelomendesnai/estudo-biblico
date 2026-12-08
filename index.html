@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,400..600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,400..600;1,500&family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Estudo Bíblico</title>
 <style>
 /* ===========================================================
@@ -362,6 +362,74 @@ body{font-family:"Segoe UI",-apple-system,system-ui,sans-serif; font-size:8pt; c
   html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   @media (max-width: 767px) { html, body { overscroll-behavior: none; } }
 </style>
+
+<!-- Repaginação Kami pastel (home). Plus Jakarta Sans, papel creme, tinta azul. -->
+<style id="kami-home">
+  :root{--k-papel:#f5f4ed; --k-marfim:#faf9f5; --k-areia:#e8e6dc; --k-tinta:#1B365D; --k-texto:#141413; --k-texto2:#3d3d3a; --k-oliva:#504e49; --k-pedra:#6b6a64; --k-borda:#e8e6dc;
+    --k-font:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif}
+  body{background:var(--k-papel)}
+  .phone{background:var(--k-papel)}
+  #home{background:var(--k-papel); padding:calc(env(safe-area-inset-top) + 14px) 16px 28px; font-family:var(--k-font); color:var(--k-texto); font-size:16px}
+  #home .home-bar{margin-bottom:10px}
+  #home .btn-mini{background:var(--k-marfim); color:var(--k-tinta); box-shadow:0 0 0 1px var(--k-borda)}
+  #home .btn-mini svg{width:18px; height:18px; stroke-width:1.6}
+  .k-hero{position:relative; border-radius:24px; overflow:hidden; background:#EFE9DC url(img/capa-livro.jpg) 100% 0/auto 62% no-repeat; min-height:360px; display:flex; align-items:flex-end}
+  .k-hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(239,233,220,0) 40%,rgba(239,233,220,.95) 58%)}
+  .k-hero-txt{position:relative; z-index:1; padding:22px 20px 20px; width:100%}
+  #home .home-trad{font-size:12px; font-weight:600; letter-spacing:.6px; text-transform:uppercase; color:var(--k-pedra); margin-bottom:8px}
+  #home .home-h{font-family:var(--k-font); font-weight:700; font-size:30px; letter-spacing:-.6px; line-height:1.12; color:var(--k-texto)}
+  #home .home-h .it{font-style:normal; color:var(--k-tinta)}
+  #home .home-sub{font-size:16px; color:var(--k-oliva); margin:8px 0 16px; line-height:1.45}
+  #home .btn-sortear{font-family:var(--k-font); font-weight:600; font-size:16px; background:var(--k-tinta); border-radius:14px; min-height:52px; box-shadow:none; gap:10px}
+  #home .btn-sortear svg{width:20px; height:20px}
+  .k-prog{display:flex; align-items:center; gap:10px; margin-top:14px}
+  .k-prog-bar{flex:1; height:6px; border-radius:6px; background:#ddd6c6; overflow:hidden}
+  .k-prog-bar span{display:block; height:100%; width:0; background:var(--k-tinta); border-radius:6px; transition:width .4s}
+  #home #prog-count{font-size:14px; font-weight:600; color:var(--k-texto2); white-space:nowrap}
+  #home .grid{display:block; margin-top:26px}
+  .k-grupo{margin-bottom:30px}
+  .k-capa{position:relative; border-radius:20px; overflow:hidden; aspect-ratio:16/7; background-size:cover; background-repeat:no-repeat; background-position:85% 50%; display:flex; flex-direction:column; justify-content:center; padding:0 20px; margin-bottom:12px}
+  .k-capa-n{font-size:12px; font-weight:600; letter-spacing:.6px; text-transform:uppercase; color:var(--k-pedra)}
+  .k-capa-t{font-size:22px; font-weight:700; letter-spacing:-.3px; color:var(--k-texto); margin-top:2px; max-width:60%}
+  .k-capa-d{font-size:14px; color:var(--k-oliva); margin-top:4px; max-width:58%; line-height:1.35}
+  .k-capa-c{font-size:12px; font-weight:600; color:var(--k-tinta); margin-top:8px}
+  .k-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  #home .tema-card{background:var(--k-marfim); border:none; box-shadow:0 0 0 1px var(--k-borda); border-radius:16px; padding:14px 14px 15px; min-height:44px}
+  #home .tema-card .nm{font-family:var(--k-font); font-weight:600; font-size:16px; line-height:1.25; color:var(--k-texto); margin-top:0; padding-right:18px}
+  #home .tema-card .rs{font-size:14px; color:var(--k-oliva); line-height:1.4; margin-top:4px}
+  #home .tema-card .k-tag{display:block; width:22px; height:4px; border-radius:4px; margin-bottom:10px}
+  #home .tema-card.done{box-shadow:0 0 0 1.5px #b9c7da}
+  #home .tema-card .done-badge{top:12px; right:12px; width:20px; height:20px; background:var(--k-tinta)}
+  #home .tema-card .done-date{font-size:12px; color:var(--k-tinta); font-weight:600; margin-top:4px}
+  #home .tema-card .breve{font-size:12px; background:var(--k-areia); color:var(--k-texto2)}
+  #home .btn-livre{font-family:var(--k-font); background:var(--k-marfim); border:1px dashed #cfc9b8; color:var(--k-oliva); font-size:16px; border-radius:16px; flex-wrap:wrap; min-height:52px}
+  #home .btn-livre small{font-size:14px; width:100%; text-align:center}
+  #home .btn-livre .breve-tag{font-size:12px; background:var(--k-areia); color:var(--k-texto2)}
+  #home .app-foot{border-top-color:var(--k-borda)}
+  #home .app-tag{font-family:var(--k-font); font-style:normal; font-size:14px; color:var(--k-oliva)}
+  #home .app-user{font-size:12px; color:var(--k-pedra)}
+  @media (min-width:768px){
+    .phone{max-width:min(1680px,96vw); box-shadow:none}
+    #home{padding:28px 36px 40px}
+    .k-hero{min-height:360px; background-position:100% 50%; background-size:cover; align-items:center}
+    .k-hero::after{background:linear-gradient(90deg,rgba(239,233,220,.96) 30%,rgba(239,233,220,0) 62%)}
+    .k-hero-txt{max-width:560px; padding:36px 40px}
+    #home .home-h{font-size:42px}
+    #home .home-sub{font-size:18px}
+    #home .btn-sortear{max-width:320px}
+    .k-cards{grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px}
+    .k-capa{aspect-ratio:auto; min-height:170px}
+  }
+  @media (min-width:1100px){
+    #home{padding:32px 48px 48px}
+    .k-hero{min-height:420px}
+    #home .home-h{font-size:52px}
+    .k-grupo{display:grid; grid-template-columns:340px 1fr; gap:20px; align-items:stretch; margin-bottom:28px}
+    .k-capa{margin-bottom:0; min-height:0; aspect-ratio:auto; min-height:250px; justify-content:flex-start; padding:26px 22px; background-position:100% 100%; background-size:auto 62%}
+    .k-capa-t,.k-capa-d{max-width:none}
+    .k-cards{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  }
+</style>
 <script>["gesturestart", "gesturechange"].forEach(function (t) { document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false }); });</script>
 </head>
 <body>
@@ -413,11 +481,15 @@ body{font-family:"Segoe UI",-apple-system,system-ui,sans-serif; font-size:8pt; c
     <div class="home-bar home-bar-solo">
       <div class="home-acts"><button class="btn-mini" onclick="abrirTroca()" title="Mudar visão" aria-label="Mudar visão"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></button><button class="btn-mini" onclick="logout()" title="Sair" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button></div>
     </div>
-    <div class="home-trad" id="home-trad"></div>
-    <div class="home-h">Um tempo na <span class="it">Palavra</span></div>
-    <div class="home-sub">Escolha um tema ou deixe a sorte decidir.</div>
-    <button class="btn-sortear" onclick="sortear()">Sortear um tema</button>
-    <div class="grid-titulo">Temas <span id="prog-count"></span></div>
+    <section class="k-hero">
+      <div class="k-hero-txt">
+        <div class="home-trad" id="home-trad"></div>
+        <h1 class="home-h">Um tempo na <span class="it">Palavra</span></h1>
+        <p class="home-sub">Escolha um tema ou deixe a sorte decidir.</p>
+        <button class="btn-sortear" onclick="sortear()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2"/><circle cx="15.5" cy="15.5" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg>Sortear um tema</button>
+        <div class="k-prog"><div class="k-prog-bar"><span id="prog-bar"></span></div><span id="prog-count"></span></div>
+      </div>
+    </section>
     <div class="grid" id="grid"></div>
     <button class="btn-livre" onclick="temaLivre()">Tema livre <span class="breve-tag">Em breve</span><small>digite qualquer assunto (requer API própria)</small></button>
     <div class="app-foot">
@@ -532,25 +604,48 @@ function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 
 /* ===== HOME: monta a grade de temas ===== */
 function fmtData(ts){try{return new Date(ts).toLocaleDateString('pt-BR');}catch(e){return '';}}
+const GRUPOS=[
+  {id:'interior',t:'Vida interior',d:'Oração, paz e o que sustenta por dentro.',img:'lampada',cor:'#DCE8F2',tag:'#9DB8D3',ids:['oracao','gratidao','paz','alegria','esperanca','descanso','contentamento','sabedoria','proposito','identidade']},
+  {id:'lutas',t:'Lutas',d:'Quando a alma pesa: medo, culpa, tristeza.',img:'ancora',cor:'#E6E0F0',tag:'#ADA2CB',ids:['ansiedade','medo','tristeza','solidao','raiva','inveja','culpa','tentacao','desanimo','orgulho']},
+  {id:'pratica',t:'Vida prática',d:'Casa, trabalho, dinheiro e relações.',img:'cantaro',cor:'#DDEBDD',tag:'#9DC09D',ids:['trabalho','dinheiro','familia','casamento','amizade','filhos','lingua','tempo','generosidade','consumo','servico']},
+  {id:'carater',t:'Caráter e fé',d:'O que Deus forma em nós com o tempo.',img:'semente',cor:'#F6E3D3',tag:'#E0B391',ids:['fe','amor','paciencia','perdao','perseveranca','humildade','obediencia','arrependimento','santidade','coragem']},
+  {id:'doutrina',t:'Doutrinários',d:'Salvação, graça e as grandes perguntas.',img:'pergaminho',cor:'#F3EBCB',tag:'#D2C084',ids:['salvacao','graca','lei-graca','livre-arbitrio','origem-mal','segunda-vinda','detalhes-vinda','estado-mortos','batismo']}
+];
 function renderHome(){
   const g=$('#grid'); g.innerHTML='';
   const P=window.PROGRESS||{};
-  ESTUDOS.forEach(e=>{
-    const done=P[e.id];
-    const card=document.createElement('div');
-    card.className='tema-card'+(e.embreve?' locked':'')+(done?' done':'');
-    card.innerHTML=`${e.embreve?'<span class="breve">Em breve</span>':''}${done?'<span class="done-badge"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>':''}
-      <div class="em" style="background:${e.accent}22">${e.emoji}</div>
-      <div class="nm">${e.tema}</div>
-      ${done?`<div class="done-date">Concluído em ${fmtData(done)}</div>`:''}
-      <div class="rs">${e.resumo}</div>
-      <div class="faixa" style="background:${e.accent}"></div>`;
-    card.onclick=()=> e.embreve ? toast('Esse tema chega em breve.') : abrirModo(e.id);
-    g.appendChild(card);
+  const usados=new Set(GRUPOS.flatMap(x=>x.ids));
+  const resto=ESTUDOS.filter(e=>!usados.has(e.id)).map(e=>e.id);
+  const grupos=resto.length?GRUPOS.concat([{id:'outros',t:'Outros temas',d:'',img:'livro',cor:'#EFE9DC',tag:'#C9BFA6',ids:resto}]):GRUPOS;
+  grupos.forEach((gr,gi)=>{
+    const lista=gr.ids.map(id=>ESTUDOS.find(e=>e.id===id)).filter(Boolean);
+    if(!lista.length) return;
+    const feitosG=lista.filter(e=>!e.embreve && P[e.id]).length;
+    const sec=document.createElement('section'); sec.className='k-grupo';
+    sec.innerHTML=`<div class="k-capa" style="background-color:${gr.cor};background-image:url(img/capa-${gr.img}.jpg)">
+      <div class="k-capa-n">${String(gi+1).padStart(2,'0')}</div>
+      <div class="k-capa-t">${gr.t}</div>
+      ${gr.d?`<div class="k-capa-d">${gr.d}</div>`:''}
+      <div class="k-capa-c">${feitosG}/${lista.length} concluídos</div></div><div class="k-cards"></div>`;
+    const box=sec.querySelector('.k-cards');
+    lista.forEach(e=>{
+      const done=P[e.id];
+      const card=document.createElement('div');
+      card.className='tema-card'+(e.embreve?' locked':'')+(done?' done':'');
+      card.innerHTML=`${e.embreve?'<span class="breve">Em breve</span>':''}${done?'<span class="done-badge"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>':''}
+        <span class="k-tag" style="background:${gr.tag}"></span>
+        <div class="nm">${e.tema}</div>
+        ${done?`<div class="done-date">Concluído em ${fmtData(done)}</div>`:''}
+        <div class="rs">${e.resumo}</div>`;
+      card.onclick=()=> e.embreve ? toast('Esse tema chega em breve.') : abrirModo(e.id);
+      box.appendChild(card);
+    });
+    g.appendChild(sec);
   });
   const total=ESTUDOS.filter(x=>!x.embreve).length;
   const feitos=ESTUDOS.filter(x=>!x.embreve && P[x.id]).length;
-  const pc=document.getElementById('prog-count'); if(pc) pc.textContent=feitos+'/'+total+' concluídos';
+  const pc=document.getElementById('prog-count'); if(pc) pc.textContent=feitos+' de '+total+' concluídos';
+  const pb=document.getElementById('prog-bar'); if(pb) pb.style.width=(total?Math.round(feitos/total*100):0)+'%';
 }
 try{ renderHome(); }catch(err){ console.error('renderHome',err); }
 
